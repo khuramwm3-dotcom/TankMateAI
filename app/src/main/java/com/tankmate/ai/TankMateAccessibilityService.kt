@@ -108,9 +108,9 @@ class TankMateAccessibilityService : AccessibilityService() {
         val h = bitmap.height
         // In the supplied gameplay video the minimap is fixed in the upper-left corner.
         val left = 0
-        val right = (w * 0.145f).toInt().coerceAtLeast(1)
+        val right = (w * 0.105f).toInt().coerceAtLeast(1)
         val top = (h * 0.025f).toInt()
-        val bottom = (h * 0.255f).toInt().coerceAtMost(h)
+        val bottom = (h * 0.24f).toInt().coerceAtMost(h)
         var sx = 0.0
         var sy = 0.0
         var count = 0
@@ -134,13 +134,13 @@ class TankMateAccessibilityService : AccessibilityService() {
         if (count >= 3 && System.currentTimeMillis() >= ignoredNameVisibleUntil) {
             val targetX = (sx / count).toFloat()
             val targetY = (sy / count).toFloat()
-            val mapCenterX = w * 0.073f
-            val mapCenterY = h * 0.14f
+            val mapCenterX = w * 0.05f
+            val mapCenterY = h * 0.13f
             val dx = targetX - mapCenterX
             val dy = targetY - mapCenterY
-            val aimX = (screenW * 0.50f + (dx / (w * 0.073f)) * screenW * 0.075f)
+            val aimX = (screenW * 0.50f + (dx / (w * 0.05f)) * screenW * 0.075f)
                 .coerceIn(screenW * 0.34f, screenW * 0.66f)
-            val aimY = (screenH * 0.52f + (dy / (h * 0.115f)) * screenH * 0.055f)
+            val aimY = (screenH * 0.52f + (dy / (h * 0.11f)) * screenH * 0.055f)
                 .coerceIn(screenH * 0.42f, screenH * 0.62f)
             swipe(screenW * 0.50f, screenH * 0.52f, aimX, aimY, 180L)
             handler.postDelayed({
