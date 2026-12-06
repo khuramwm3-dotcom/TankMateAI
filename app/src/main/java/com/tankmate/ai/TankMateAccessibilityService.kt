@@ -68,7 +68,8 @@ class TankMateAccessibilityService : AccessibilityService() {
     private fun updateScreenSize() {
         val dm = DisplayMetrics()
         @Suppress("DEPRECATION")
-        windowManager.defaultDisplay.getRealMetrics(dm)
+        val wm = getSystemService(WINDOW_SERVICE) as android.view.WindowManager
+        wm.defaultDisplay.getRealMetrics(dm)
         screenW = dm.widthPixels.toFloat()
         screenH = dm.heightPixels.toFloat()
     }
