@@ -94,7 +94,6 @@ class TankMateAccessibilityService : AccessibilityService() {
                             if (bitmap != null) {
                                 analyzeMinimap(bitmap)
                                 readScreenText(bitmap)
-                                bitmap.recycle()
                             }
                         } catch (_: Exception) { }
                     }
