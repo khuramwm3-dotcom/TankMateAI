@@ -37,8 +37,12 @@ jobs:
           if-no-files-found: error
       - name: Install APK on Android 13 emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: yes
         with:
           api-level: 33
           arch: x86_64
           profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-wait-timeout: 600
           script: adb install -r app/build/outputs/apk/debug/app-debug.apk
